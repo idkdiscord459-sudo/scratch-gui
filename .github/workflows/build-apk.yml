@@ -31,49 +31,11 @@ jobs:
           mkdir www
           cp -r ../build/. www/
           cp www/editor.html www/index.html
-          cat > www/fit.js <<'JSEOF'
-          (function () {
-            function apply() {
-              var a = Math.min(screen.width, screen.height);
-              var b = Math.max(screen.width, screen.height);
-              var land = window.matchMedia('(orientation: landscape)').matches;
-              var aspect = land ? b / a : a / b;
-              var w = Math.max(1024, Math.ceil(640 * aspect));
-              var m = document.querySelector('meta[name=viewport]');
-              if (!m) {
-                m = document.createElement('meta');
-                m.name = 'viewport';
-                document.head.appendChild(m);
-              }
-              m.content = 'width=' + w + ', user-scalable=no';
-            }
-            apply();
-            window.addEventListener('resize', apply);
-            window.addEventListener('orientationchange', apply);
-          })();
-          JSEOF
+          cp ../tw-android/fit.js www/fit.js
           sed -i 's#<meta name="viewport" content="width=device-width, initial-scale=1">##' www/index.html
           sed -i 's#<head>#<head><script src="fit.js"></script>#' www/index.html
           npx cap add android
-          cat > android/app/src/main/java/com/example/turbowarp/MainActivity.java <<'JEOF'
-          package com.example.turbowarp;
-
-          import android.os.Bundle;
-          import android.webkit.WebSettings;
-          import com.getcapacitor.BridgeActivity;
-
-          public class MainActivity extends BridgeActivity {
-            @Override
-            public void onCreate(Bundle savedInstanceState) {
-              super.onCreate(savedInstanceState);
-              WebSettings s = getBridge().getWebView().getSettings();
-              s.setUseWideViewPort(true);
-              s.setLoadWithOverviewMode(true);
-              s.setSupportZoom(false);
-              s.setBuiltInZoomControls(false);
-            }
-          }
-          JEOF
+          cp ../tw-android/MainActivity.java android/app/src/main/java/com/example/turbowarp/MainActivity.java
           npx cap sync android
 
       - name: Build APK

@@ -1,9 +1,11 @@
 import {STAGE_DISPLAY_SIZES} from '../lib/layout-constants.js';
+import {isPhoneMode} from '../lib/tw-phone-mode';
 
 const SET_STAGE_SIZE = 'scratch-gui/StageSize/SET_STAGE_SIZE';
 
 const initialState = {
-    stageSize: STAGE_DISPLAY_SIZES.full
+    // TW: phones start with the small stage so there is room for the code area
+    stageSize: isPhoneMode() ? STAGE_DISPLAY_SIZES.small : STAGE_DISPLAY_SIZES.full
 };
 
 const reducer = function (state, action) {

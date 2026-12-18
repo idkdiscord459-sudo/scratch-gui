@@ -1,4 +1,5 @@
 import keyMirror from 'keymirror';
+import {isPhoneMode} from './tw-phone-mode';
 
 /**
  * Names for each state of the stage size toggle
@@ -36,7 +37,8 @@ const STAGE_DISPLAY_SIZES = keyMirror({
 });
 
 // zoom level to start with
-const BLOCKS_DEFAULT_SCALE = 0.675;
+// TW: bigger blocks on phones so they are easier to touch
+const BLOCKS_DEFAULT_SCALE = isPhoneMode() ? 0.95 : 0.675;
 
 const FIXED_WIDTH = 480;
 

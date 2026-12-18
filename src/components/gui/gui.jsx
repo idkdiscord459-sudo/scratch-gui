@@ -39,6 +39,7 @@ import TWUnknownPlatformModal from '../../containers/tw-unknown-platform-modal.j
 import TWInvalidProjectModal from '../../containers/tw-invalid-project-modal.jsx';
 
 import {STAGE_SIZE_MODES, FIXED_WIDTH, UNCONSTRAINED_NON_STAGE_WIDTH} from '../../lib/layout-constants';
+import {isPhoneMode, PHONE_MIN_WIDTH, PHONE_MIN_HEIGHT} from '../../lib/tw-phone-mode';
 import {resolveStageSize} from '../../lib/screen-utils';
 import {Theme} from '../../lib/themes';
 
@@ -228,8 +229,8 @@ const GUIComponent = props => {
                 className={styles.pageWrapper}
                 dir={isRtl ? 'rtl' : 'ltr'}
                 style={{
-                    minWidth: 1024 + Math.max(0, customStageSize.width - 480),
-                    minHeight: 640 + Math.max(0, customStageSize.height - 360)
+                    minWidth: (isPhoneMode() ? PHONE_MIN_WIDTH : 1024) + Math.max(0, customStageSize.width - 480),
+                    minHeight: (isPhoneMode() ? PHONE_MIN_HEIGHT : 640) + Math.max(0, customStageSize.height - 360)
                 }}
                 {...componentProps}
             >
@@ -327,7 +328,10 @@ const GUIComponent = props => {
                 />
                 <Box className={styles.bodyWrapper}>
                     <Box className={styles.flexWrapper}>
-                        <Box className={styles.editorWrapper}>
+                        <Box
+                            className={styles.editorWrapper}
+                            style={isPhoneMode() ? {flexBasis: 0, minWidth: 0} : undefined}
+                        >
                             <Tabs
                                 forceRenderTabPanel
                                 className={tabClassNames.tabs}
@@ -427,7 +431,7 @@ const GUIComponent = props => {
                                     {soundsTabVisible ? <SoundTab vm={vm} /> : null}
                                 </TabPanel>
                             </Tabs>
-                            {backpackVisible ? (
+                            {backpackVisible && !isPhoneMode() ? (
                                 <Backpack host={backpackHost} />
                             ) : null}
                         </Box>
