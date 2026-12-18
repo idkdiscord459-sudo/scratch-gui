@@ -27,8 +27,7 @@ jobs:
           cd android-app
           npm init -y
           npm i @capacitor/core @capacitor/cli @capacitor/android @capacitor/filesystem @capacitor/share
-          npm i -D typescript
-          npx cap init "TurboWarp Android" com.example.turbowarp --web-dir=www
+          echo '{"appId":"com.example.turbowarp","appName":"TurboWarp Android","webDir":"www"}' > capacitor.config.json
           mkdir www
           cp -r ../build/. www/
           cp www/editor.html www/index.html
