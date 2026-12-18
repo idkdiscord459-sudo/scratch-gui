@@ -30,6 +30,10 @@ jobs:
           echo '{"appId":"com.example.turbowarp","appName":"TurboWarp Android","webDir":"www"}' > capacitor.config.json
           mkdir www
           cp -r ../build/. www/
+          # Remove files the Android app never uses to keep the APK small
+          find www -name '*.map' -delete
+          rm -f www/js/player.js www/js/fullscreen.js www/js/embed.js
+          rm -f www/player.html www/fullscreen.html www/embed.html www/embedtest.html www/embedtestbad.html
           cp www/editor.html www/index.html
           cp ../tw-android/fit.js www/fit.js
           sed -i 's#<meta name="viewport" content="width=device-width, initial-scale=1">##' www/index.html
